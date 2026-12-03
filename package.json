@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "week1:tue": "node --env-file=.env.local --experimental-strip-types scripts/week1-tue.ts",
+    "week1:wed": "node --env-file=.env.local --experimental-strip-types scripts/week1-wed.ts"
   },
   "dependencies": {
     "next": "16.4.6",

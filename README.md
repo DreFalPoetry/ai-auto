@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ai-auto
 
-## Getting Started
+个人 AI 助手项目，对应 AI 技能 8 周学习计划（见 `notes/study-plan.md`）。技术栈：TypeScript + Next.js。
 
-First, run the development server:
+## 目录结构
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+notes/     学习笔记、教程和每周总结
+scripts/   各周的独立练习脚本（直接用 Node 运行）
+src/app/   Next.js 应用（App Router）
+public/    静态资源
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 环境准备
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 22.6+（脚本使用 `--experimental-strip-types` 直接运行 `.ts` 文件）
+- 安装依赖：`npm install`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+在项目根目录创建 `.env.local`（已被 `.gitignore` 忽略，不会提交）：
 
-## Learn More
+```bash
+LLM_API_KEY=你的密钥
+LLM_BASE_URL=https://api.openai.com/v1   # 可替换为其他 OpenAI 兼容平台
+LLM_MODEL=gpt-4o-mini                    # 换成所用平台的模型名
+LLM_PROXY=http://127.0.0.1:10808         # 可选：需要代理时配置
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 常用命令
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 启动开发服务器，访问 http://localhost:3000 |
+| `npm run build` | 生产构建 |
+| `npm run start` | 启动生产服务器 |
+| `npm run lint` | 运行 ESLint |
+| `npm run week1:tue` | 第 1 周周二：非流式调用模型 |
+| `npm run week1:wed` | 第 1 周周三：流式输出并打印 token 用量 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 学习进度
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 第 1 周：基础认知 + 第一个调用，总结见 `notes/week1-summary.md`
