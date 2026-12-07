@@ -11,6 +11,7 @@
 | `sampling-params.md` | 采样参数讲解：temperature、top_p、max_tokens |
 | `week1-mon.md` | 第 1 周周一的学习笔记（待填写） |
 | `week1-tue.md` | 第 1 周周二的学习笔记：非流式调用与 token 用量 |
+| `week2-mon.md` | 第 2 周周一的学习笔记：`streamText` 与 `useChat` |
 
 ## 学习顺序建议
 
