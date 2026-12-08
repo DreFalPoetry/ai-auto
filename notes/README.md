@@ -12,6 +12,7 @@
 | `week1-mon.md` | 第 1 周周一的学习笔记（待填写） |
 | `week1-tue.md` | 第 1 周周二的学习笔记：非流式调用与 token 用量 |
 | `week2-mon.md` | 第 2 周周一的学习笔记：`streamText` 与 `useChat` |
+| `week2-tue.md` | 第 2 周周二的学习笔记：聊天页面骨架（输入框、消息列表） |
 
 ## 学习顺序建议
 
