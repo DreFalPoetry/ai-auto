@@ -11,6 +11,9 @@
     "week1:wed": "node --env-file=.env.local --experimental-strip-types scripts/week1-wed.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.102",
+    "@ai-sdk/react": "^4.0.198",
+    "ai": "^7.1.3",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
