@@ -8,10 +8,12 @@ export default function Home() {
   const [input, setInput] = useState("");
   // useChat 内部封装了网络请求，默认自动向 POST /api/chat 发送请求，所以页面里不需要手写 fetch
   // 如需修改接口路径，可传入：useChat({ transport: new DefaultChatTransport({ api: "/api/my-chat" }) })
-  const { messages, sendMessage, status, error } = useChat();
+  const { messages, sendMessage, status, error, stop, regenerate } = useChat();
 
   // submitted：已发送，等待首字返回；streaming：正在流式接收回复；ready：空闲可发送
   const isBusy = status === "submitted" || status === "streaming";
+  // 只有空闲且已经有对话时才允许重做上一条回复
+  const canRegenerate = status === "ready" && messages.length > 0;
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -66,6 +68,17 @@ export default function Home() {
               </div>
             </div>
           )}
+          {canRegenerate && (
+            <div className={styles.regenerateRow}>
+              <button
+                className={styles.regenerate}
+                type="button"
+                onClick={() => void regenerate()}
+              >
+                重新生成
+              </button>
+            </div>
+          )}
         </section>
 
         <form className={styles.form} onSubmit={handleSubmit}>
@@ -75,13 +88,23 @@ export default function Home() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="输入消息，按回车发送"
           />
-          <button
-            className={styles.send}
-            type="submit"
-            disabled={isBusy || !input.trim()}
-          >
-            {isBusy ? "生成中..." : "发送"}
-          </button>
+          {isBusy ? (
+            <button
+              className={styles.stop}
+              type="button"
+              onClick={() => void stop()}
+            >
+              停止
+            </button>
+          ) : (
+            <button
+              className={styles.send}
+              type="submit"
+              disabled={!input.trim()}
+            >
+              发送
+            </button>
+          )}
         </form>
       </main>
     </div>

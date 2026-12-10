@@ -53,6 +53,10 @@ export async function POST(req: Request) {
     instructions: "你是一个简洁的助手。",
     // 把前端的 UIMessage 转成模型能识别的 ModelMessage 格式
     messages: await convertToModelMessages(messages),
+    abortSignal: req.signal,
+    onAbort: () => {
+      console.log("生成被中断");
+    },
   });
 
   // 将模型流转换成前端 useChat 可消费的 UI 消息流响应
